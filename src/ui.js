@@ -413,7 +413,7 @@ function renderSummary() {
 function updateButtons() {
   if (!at.el) return;
   var has = at.items.length > 0, any = at.items.some(function (it) { return it.kinds && checkIds().some(function (id) { return !DATA[id].offline && appliesTo(DATA[id], it); }); });
-  [['runall', has], ['clear-results', has], ['rep-md', has], ['rep-print', has], ['rep-json', has], ['rep-copy', has], ['runall-net', has && at.consent && any]].forEach(function (p) {
+  [['runall', has], ['clear-results', has], ['rep-md', has], ['rep-html', has], ['rep-print', has], ['rep-json', has], ['rep-copy', has], ['runall-net', has && at.consent && any]].forEach(function (p) {
     var b = at.el.querySelector('[data-act="' + p[0] + '"]');
     if (b) b.disabled = !p[1];
   });
@@ -439,7 +439,7 @@ function renderAll() {
     '<button type="button" class="btn alt" data-act="clear-results">' + esc(L.t('clear_results')) + '</button></div>' +
     '<p class="at-summary" id="at-summary"></p><p class="at-status" id="at-status" role="status" aria-live="polite"></p><div id="at-items"></div></section>';
   h += '<section class="at-sec" aria-labelledby="at-h-rep"><h3 id="at-h-rep">' + esc(L.t('h_report')) + '</h3><p>' + esc(L.t('report_hint')) + '</p><div class="at-row">' +
-    ['rep-md', 'rep-print', 'rep-json', 'rep-copy'].map(function (a) { return '<button type="button" class="btn alt" data-act="' + a + '">' + esc(L.t('b_' + a.replace('-', '_'))) + '</button>'; }).join('') + '</div></section>';
+    ['rep-md', 'rep-html', 'rep-print', 'rep-json', 'rep-copy'].map(function (a) { return '<button type="button" class="btn alt" data-act="' + a + '">' + esc(L.t('b_' + a.replace('-', '_'))) + '</button>'; }).join('') + '</div></section>';
   h += '<section class="at-sec" aria-labelledby="at-h-lim"><h3 id="at-h-lim">' + esc(L.t('h_limits')) + '</h3><ul class="at-lim">' + limitsList().map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
     '<h4>' + esc(L.t('h_ethics')) + '</h4><ul class="at-lim">' + [1, 2, 3, 4].map(function (i) { return '<li>' + esc(L.t('eth_' + i)) + '</li>'; }).join('') + '</ul>' +
     '<h4>' + esc(L.t('h_more')) + '</h4><p>' + esc(L.t('more_intro')) + '</p><ul class="at-lim">' + AT_REFS.map(function (r) { return '<li><a href="' + r[1] + '" target="_blank" rel="noopener noreferrer">' + esc(r[0]) + '</a></li>'; }).join('') + '</ul></section>';
@@ -470,7 +470,7 @@ function reportModel() {
     return { name: it.name, meta: meta, checks: checks };
   });
   return { title: at.title || L.t('r_untitled'), notes: at.notes, generated: stamp(new Date()), tool: L.t('title') + ' ' + (window.APP && APP.version || ''),
-    labels: { notes: L.t('r_notes'), generated: L.t('r_generated'), tool: L.t('r_tool'), limits: L.t('r_limits') }, items: items, limits: limitsList() };
+    noauth: L.t('r_noauth'), lang: L.lang, labels: { notes: L.t('r_notes'), generated: L.t('r_generated'), tool: L.t('r_tool'), limits: L.t('r_limits') }, items: items, limits: limitsList() };
 }
 function reportJson() {
   return JSON.stringify({
@@ -557,6 +557,7 @@ function onClick(ev) {
   else if (act === 'rep-md') { var m = reportModel(); download((slug(at.title) || 'raport') + '.md', buildReportMarkdown(m), 'text/markdown'); announce(L.t('st_saved')); }
   else if (act === 'rep-json') { download((slug(at.title) || 'raport') + '.json', reportJson(), 'application/json'); announce(L.t('st_saved')); }
   else if (act === 'rep-copy') copyText(reportJson(), b);
+  else if (act === 'rep-html') { var mh = reportModel(); download((slug(at.title) || 'raport') + '.html', buildReportHtml(mh), 'text/html'); announce(L.t('st_saved')); }
   else if (act === 'rep-print') printReport();
 }
 function onInput(ev) {

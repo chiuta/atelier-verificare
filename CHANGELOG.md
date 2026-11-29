@@ -7,6 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 ## [Unreleased]
 
 ### Added
+- Case report as a single self-contained **HTML file** ("Download report (HTML)"): no scripts, its own CSP (`default-src 'none'`), all text escaped, with a notice at the top and bottom that the report does **not prove authenticity** (it only lists signs and the limits of the method). New texts in all 8 languages (non-Romanian ones are AI-assisted translations, not reviewed by native speakers). New tests: `test/report-html.test.mjs`.
 - "Add examples" now also adds a clearly labelled SYNTHETIC image (`SINTETIC-exemplu.jpg`, drawn in the page, not a real photo) with bytes appended after the end of the file, so the file-structure check has something to show.
 
 ### Fixed

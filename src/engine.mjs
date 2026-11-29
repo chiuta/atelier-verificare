@@ -1161,6 +1161,28 @@ export function buildReportMarkdown(m) {
 }
 
 
+/** Raport HTML autonom: un singur fișier, fără scripturi, cu CSP propriu (`default-src 'none'`); tot textul din model e scăpat.
+ *  `m.noauth` (mențiunea „nu dovedește autenticitatea”) apare sus și jos. */
+export function buildReportHtml(m) {
+  const L = m.labels || {}, e = (x) => String(x == null ? '' : x).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const css = ':root{color-scheme:light dark}body{font:16px/1.55 system-ui,sans-serif;max-width:56rem;margin:1.5rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}@media(prefers-color-scheme:dark){body{color:#eee;background:#14161a}code{background:#262a31!important}}h1{font-size:1.5rem}h2{font-size:1.25rem;margin-top:1.8rem;border-bottom:1px solid #8886}h3{font-size:1.05rem;margin:1rem 0 .2rem}code{font-family:ui-monospace,monospace;font-size:.88em;word-break:break-all;background:#f0f0f0;padding:0 .2em}.notice{border:2px solid #b00020;padding:.6rem 1rem;margin:1rem 0;font-weight:600}.meta{opacity:.75;font-size:.9rem}blockquote{margin:.6rem 0;padding:.3rem 1rem;border-left:4px solid #8886;white-space:pre-wrap}li{margin:.1rem 0}.st{font-weight:600}@media print{body{margin:0}}';
+  const note = m.noauth ? '<p class="notice" role="note">' + e(m.noauth) + '</p>\n' : '';
+  const o = ['<!doctype html>\n<html lang="' + e(m.lang || 'en') + '"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + e(m.title || 'Verification report') + '</title><style>' + css + '</style></head><body>\n<h1>' + e(m.title || 'Verification report') + '</h1>\n' + note];
+  if (m.generated || m.tool) o.push('<p class="meta">' + [m.generated ? e(L.generated || 'Generated') + ': ' + e(m.generated) : '', m.tool ? e(L.tool || 'Tool') + ': ' + e(m.tool) : ''].filter(Boolean).join(' · ') + '</p>\n');
+  if (m.notes) o.push('<h2>' + e(L.notes || 'Notes') + '</h2>\n<blockquote>' + e(m.notes) + '</blockquote>\n');
+  (m.items || []).forEach((it, i) => {
+    o.push('<h2>' + (i + 1) + '. ' + e(it.name) + '</h2>\n');
+    if ((it.meta || []).length) o.push('<ul>' + it.meta.map((kv) => '<li><strong>' + e(kv[0]) + ':</strong> ' + (kv[2] === 'code' ? '<code>' + e(kv[1]) + '</code>' : e(kv[1])) + '</li>').join('') + '</ul>\n');
+    (it.checks || []).forEach((c) => {
+      o.push('<h3>' + e(c.name) + ' — <span class="st">' + e(c.statusLabel || c.status) + '</span></h3>\n<ul>' + ((c.lines || []).length ? c.lines.map((ln) => '<li>' + e(ln) + '</li>').join('') : '<li>—</li>') + '</ul>\n');
+    });
+  });
+  if ((m.limits || []).length) o.push('<h2>' + e(L.limits || 'What this report cannot prove') + '</h2>\n<ul>' + m.limits.map((x) => '<li>' + e(x) + '</li>').join('') + '</ul>\n');
+  o.push(note + '</body></html>\n');
+  return o.join('');
+}
+
+
 /** Durată scurtă cu simboluri internaționale: «20 min», «5 h», «3 d». */
 export function humanSpan(ms) {
   const a = Math.abs(ms) / 1000;

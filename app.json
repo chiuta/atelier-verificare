@@ -35,8 +35,8 @@
   "storageKeys": [
     "atelier-verificare.case"
   ],
-  "sizeBytes": 633929,
-  "sha256": "7dd4996a22029b24b2751b76269a0ec5c79039f5da42c879ff9ac61bb375c460",
+  "sizeBytes": 640181,
+  "sha256": "ec13fbceb6171f4d5202349ff0c90e674aa29f9e9f8f8d94b6f1fb9cd3ec1c48",
   "csp": {
     "present": true,
     "directives": {
@@ -48,9 +48,9 @@
       "form-action": "'none'",
       "connect-src": "https://archive.org https://cloudflare-dns.com https://dns.google",
       "media-src": "blob:",
+      "upgrade-insecure-requests": "''",
       "manifest-src": "'self'",
-      "worker-src": "'self'",
-      "upgrade-insecure-requests": "''"
+      "worker-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "https://archive.org https://cloudflare-dns.com https://dns.google"

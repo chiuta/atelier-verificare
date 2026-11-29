@@ -63,7 +63,7 @@ const FAMILY = [].concat(
   ['file', 'image', 'video', 'url', 'text', 'jpeg', 'png', 'webp', 'gif', 'tiff', 'heic', 'avif', 'bmp', 'mp4', 'mov', 'webm', 'avi', 'pdf', 'unknown'].map((k) => 'kind_' + k),
   ['title', 'caption', 'byline', 'credit', 'source', 'copyright', 'city', 'country', 'date', 'keywords'].map((k) => 'iptc_' + k),
   [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => 'lim_' + i), [1, 2, 3, 4].map((i) => 'eth_' + i),
-  ['md', 'print', 'json', 'copy'].map((a) => 'b_rep_' + a),
+  ['md', 'html', 'print', 'json', 'copy'].map((a) => 'b_rep_' + a),
   ['no-dom', 'no-net', 'no-domain', 'no-url', 'too-large'].map((r) => 'skip_' + r),
   descriptors.flatMap((d) => ['name', 'desc'].map((x) => 'c_' + d.id.replace(/-/g, '_') + '_' + x))
 );
