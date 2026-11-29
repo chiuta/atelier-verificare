@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Unreleased]
 
+### Added
+- "Add examples" now also adds a clearly labelled SYNTHETIC image (`SINTETIC-exemplu.jpg`, drawn in the page, not a real photo) with bytes appended after the end of the file, so the file-structure check has something to show.
+
+### Fixed
+- `src/app.json` date and `README.de.md` date aligned with `app.json` (the docs test failed before).
+
 ## [0.2.1] - 2026-11-20
 
 ### Changed

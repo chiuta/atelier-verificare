@@ -2564,7 +2564,7 @@ html.fff-no-flexgap .fff-share>*+*,html.fff-no-flexgap .fff-share-list>*+*{margi
 <meta name="application-version" content="0.2.1">
 <meta name="last-updated" content="2026-11-22">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ESbwsbE2f+VEd03UvtksBTKl4aB/FF1n8LLBzbpsV8o=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-ImKq9shYTCfXKKoOTZO5gBLTTpoonFwpDKMI1moy1l8=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-EMIgyPIQeXO4xCoba3rMcs65W7ZB9+nXqxHsB9HQw/w=' 'sha256-BEr9j2fyqXmtqfuZFPR/amllnp6WCLvIFwC8kuf2Kc4=' 'sha256-YPs1rvxapmgNuBgpl+0eECTxv0KxtRuY9gqNIXgBd2I='; style-src 'sha256-JE5nrKQDLRlcqgUwXdmpRjxEsWXoRRu8a101dugoAso=' 'sha256-hKPyB/l/Du7kdNQBIxlkv2WwP9HMapOqegOaNvc1Up4=' 'sha256-ASUL5tty9nVyZUUNlFoyCdIquMVSEhUM7KeZTUTmUsQ='; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; connect-src https://archive.org https://cloudflare-dns.com https://dns.google; media-src blob:; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ESbwsbE2f+VEd03UvtksBTKl4aB/FF1n8LLBzbpsV8o=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-ImKq9shYTCfXKKoOTZO5gBLTTpoonFwpDKMI1moy1l8=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-bRH9j521lcQqV4Zivzz9LMbe4PopprBikplwE2zWWWg=' 'sha256-BEr9j2fyqXmtqfuZFPR/amllnp6WCLvIFwC8kuf2Kc4=' 'sha256-YPs1rvxapmgNuBgpl+0eECTxv0KxtRuY9gqNIXgBd2I='; style-src 'sha256-ASUL5tty9nVyZUUNlFoyCdIquMVSEhUM7KeZTUTmUsQ=' 'sha256-JE5nrKQDLRlcqgUwXdmpRjxEsWXoRRu8a101dugoAso=' 'sha256-hKPyB/l/Du7kdNQBIxlkv2WwP9HMapOqegOaNvc1Up4='; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; connect-src https://archive.org https://cloudflare-dns.com https://dns.google; media-src blob:; upgrade-insecure-requests; manifest-src 'self'; worker-src 'self'">
 <title>Atelier de verificare — A local-first verification toolkit for journalists: image provenance, metadata, links and domains</title>
 <meta name="description" content="A local-first verification toolkit for journalists: image provenance, metadata, links and domains">
 <meta name="theme-color" content="#0b1020">
@@ -4916,6 +4916,21 @@ function addExamples() {
   addText('https://pаypal.example/account');
   addText('example.com');
   addText('Declarația ofi​cială: contul ‮‬va fi аctivat luni.');
+  addExampleImage();
+}
+/* Imagine SINTETICĂ de exemplu, desenată în pagină (nu e o fotografie reală): un JPEG cu octeți adăugați după sfârșitul fișierului, ca verificarea „structura fișierului” să aibă ce arăta. */
+function addExampleImage() {
+  try {
+    var cv = document.createElement('canvas'); cv.width = 320; cv.height = 200;
+    var g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 320, 200);
+    gr.addColorStop(0, '#2b5d8a'); gr.addColorStop(1, '#e8c26a'); g.fillStyle = gr; g.fillRect(0, 0, 320, 200);
+    g.fillStyle = '#fff'; g.font = 'bold 28px sans-serif'; g.fillText('SINTETIC', 18, 70); g.font = '16px sans-serif'; g.fillText('SYNTHETIC EXAMPLE', 18, 100);
+    canvasBytes(cv, 'image/jpeg', 0.9).then(function (u) {
+      var tail = new TextEncoder().encode('SYNTHETIC-TRAILING-DATA'), b = new Uint8Array(u.length + tail.length);
+      b.set(u, 0); b.set(tail, u.length);
+      addFiles([new File([b], 'SINTETIC-exemplu.jpg', { type: 'image/jpeg' })]);
+    }, function () {});
+  } catch (e) {}
 }
 var AT_ARMED = 0;
 function onClick(ev) {

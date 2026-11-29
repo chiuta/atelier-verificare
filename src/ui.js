@@ -516,6 +516,21 @@ function addExamples() {
   addText('https://pаypal.example/account');
   addText('example.com');
   addText('Declarația ofi​cială: contul ‮‬va fi аctivat luni.');
+  addExampleImage();
+}
+/* Imagine SINTETICĂ de exemplu, desenată în pagină (nu e o fotografie reală): un JPEG cu octeți adăugați după sfârșitul fișierului, ca verificarea „structura fișierului” să aibă ce arăta. */
+function addExampleImage() {
+  try {
+    var cv = document.createElement('canvas'); cv.width = 320; cv.height = 200;
+    var g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 320, 200);
+    gr.addColorStop(0, '#2b5d8a'); gr.addColorStop(1, '#e8c26a'); g.fillStyle = gr; g.fillRect(0, 0, 320, 200);
+    g.fillStyle = '#fff'; g.font = 'bold 28px sans-serif'; g.fillText('SINTETIC', 18, 70); g.font = '16px sans-serif'; g.fillText('SYNTHETIC EXAMPLE', 18, 100);
+    canvasBytes(cv, 'image/jpeg', 0.9).then(function (u) {
+      var tail = new TextEncoder().encode('SYNTHETIC-TRAILING-DATA'), b = new Uint8Array(u.length + tail.length);
+      b.set(u, 0); b.set(tail, u.length);
+      addFiles([new File([b], 'SINTETIC-exemplu.jpg', { type: 'image/jpeg' })]);
+    }, function () {});
+  } catch (e) {}
 }
 var AT_ARMED = 0;
 function onClick(ev) {
