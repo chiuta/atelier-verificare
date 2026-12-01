@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "atelier-verificare",
   "name": "Atelier de verificare — A local-first verification toolkit for journalists: image provenance, metadata, links and domains",
-  "version": "0.2.2",
-  "updated": "2026-11-30",
+  "version": "0.2.1",
+  "updated": "2026-11-22",
   "description": "A local-first verification toolkit for journalists: image provenance, metadata, links and domains",
   "egress": [
     {
@@ -36,7 +36,7 @@
     "atelier-verificare.case"
   ],
   "sizeBytes": 655809,
-  "sha256": "a7db9ef02d6014abb083092fa263f51d63888ca3cd556c579b8298209523e5a5",
+  "sha256": "0cd2bd1261f7e155502b4fd74781adbed4460f82ac6469ae7004c89e6d22b864",
   "csp": {
     "present": true,
     "directives": {
@@ -48,9 +48,9 @@
       "form-action": "'none'",
       "connect-src": "https://archive.org https://cloudflare-dns.com https://dns.google",
       "media-src": "blob:",
+      "upgrade-insecure-requests": "''",
       "manifest-src": "'self'",
-      "worker-src": "'self'",
-      "upgrade-insecure-requests": "''"
+      "worker-src": "'self'"
     },
     "scriptInline": "hash",
     "connect": "https://archive.org https://cloudflare-dns.com https://dns.google"
