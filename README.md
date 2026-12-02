@@ -63,7 +63,7 @@ See `ISSUES_GOOD_FIRST.md` for ready-made tasks.
 
 ## License
 
-Code: MIT. Contributed data: state its source; it is released under the same licence unless the file says otherwise.
+Code: Apache-2.0. Contributed data: state its source; it is released under the same licence unless the file says otherwise.
 
 ## Support
 

@@ -63,7 +63,7 @@ Siehe `ISSUES_GOOD_FIRST.md` für fertige Aufgaben.
 
 ## Lizenz
 
-Code: MIT. Beigesteuerte Daten: Quelle angeben; sie stehen unter derselben Lizenz, sofern die Datei nichts anderes sagt.
+Code: Apache-2.0. Beigesteuerte Daten: Quelle angeben; sie stehen unter derselben Lizenz, sofern die Datei nichts anderes sagt.
 
 ## Unterstützung
 

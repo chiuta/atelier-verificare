@@ -63,7 +63,7 @@ Vezi `ISSUES_GOOD_FIRST.md` pentru sarcini gata pregătite.
 
 ## Licență
 
-Cod: MIT. Datele contribuite: indică sursa; sunt publicate sub aceeași licență, dacă fișierul nu spune altfel.
+Cod: Apache-2.0. Datele contribuite: indică sursa; sunt publicate sub aceeași licență, dacă fișierul nu spune altfel.
 
 ## Sprijin
 

@@ -63,7 +63,7 @@ Vedi `ISSUES_GOOD_FIRST.md` per attività già pronte.
 
 ## Licenza
 
-Codice: MIT. Dati contribuiti: indica la fonte; sono pubblicati con la stessa licenza salvo diversa indicazione.
+Codice: Apache-2.0. Dati contribuiti: indica la fonte; sono pubblicati con la stessa licenza salvo diversa indicazione.
 
 ## Supporto
 

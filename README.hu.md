@@ -63,7 +63,7 @@ Kész feladatok: `ISSUES_GOOD_FIRST.md`.
 
 ## Licenc
 
-Kód: MIT. A beküldött adatoknál add meg a forrást; azonos licenc alatt jelennek meg, ha a fájl mást nem mond.
+Kód: Apache-2.0. A beküldött adatoknál add meg a forrást; azonos licenc alatt jelennek meg, ha a fájl mást nem mond.
 
 ## Támogatás
 
