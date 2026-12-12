@@ -6,6 +6,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Unreleased]
 
+### Fixed
+- The published page did not start: after the licence wording in the main script changed, `index.html` was not rebuilt, so the SHA-256 hash in its Content-Security-Policy no longer matched the script and the browser blocked the whole application (`node scripts/build.mjs --check` was failing). The page was rebuilt from `src/`; checked in headless Chrome: no CSP violations, no console errors.
+
+### Security
+- CI: the workflow now declares `permissions: contents: read`, checks out without persisted credentials and pins every action to a full commit SHA.
+
 ## [0.2.1] - 2026-11-20
 
 ### Changed
