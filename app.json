@@ -35,8 +35,8 @@
   "storageKeys": [
     "atelier-verificare.case"
   ],
-  "sizeBytes": 655809,
-  "sha256": "0cd2bd1261f7e155502b4fd74781adbed4460f82ac6469ae7004c89e6d22b864",
+  "sizeBytes": 657287,
+  "sha256": "fb97560930f48e767531c954c6e5c5f20225fe8be53a3dee60caea03101b75b6",
   "csp": {
     "present": true,
     "directives": {

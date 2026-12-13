@@ -2,6 +2,9 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
+<!-- p0-notice -->
+> **Limits:** Alpha. C2PA data is only read, not validated (no signature or trust-list check): use a dedicated validator for that. Error Level Analysis (ELA) is unreliable on images recompressed by platforms or editors and can mislead in both directions: treat it as a hint, never as proof. Findings need human judgement and a second independent source.
+
 Version: 0.2.1 · Last updated: 2026-11-22
 
 🌐 https://atelier-verificare.chiuta.ro

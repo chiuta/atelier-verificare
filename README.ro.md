@@ -2,6 +2,9 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
+<!-- p0-notice -->
+> **Limite:** Alpha. Datele C2PA sunt doar citite, nu validate (fără verificarea semnăturii sau a listei de încredere): pentru asta folosește un validator dedicat. Analiza nivelului de eroare (ELA) este nefiabilă pe imagini recomprimate de platforme sau editoare și poate induce în eroare în ambele sensuri: tratează-o ca indiciu, niciodată ca dovadă. Constatările cer judecată umană și o a doua sursă independentă.
+
 Versiune: 0.2.1 · Ultima actualizare: 2026-11-22
 
 🌐 https://atelier-verificare.chiuta.ro

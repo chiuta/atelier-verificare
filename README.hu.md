@@ -2,6 +2,9 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
+<!-- p0-notice -->
+> **Korlátok:** Alfa. A C2PA-adatokat csak beolvassa, nem érvényesíti (nincs aláírás- vagy megbízhatósági lista-ellenőrzés): ehhez használjon külön érvényesítőt. A hibaszint-elemzés (ELA) megbízhatatlan a platformok vagy szerkesztők által újratömörített képeken, és mindkét irányban megtéveszthet: támpontnak tekintse, sosem bizonyítéknak. A megállapításokhoz emberi ítélőképesség és egy második, független forrás kell.
+
 Verzió: 0.2.1 · Utolsó frissítés: 2026-11-22
 
 🌐 https://atelier-verificare.chiuta.ro

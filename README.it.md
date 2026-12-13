@@ -2,6 +2,9 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
+<!-- p0-notice -->
+> **Limiti:** Alpha. I dati C2PA sono solo letti, non validati (nessuna verifica di firma o elenco di fiducia): per questo usa un validatore dedicato. L'analisi del livello di errore (ELA) non è affidabile su immagini ricompresse da piattaforme o editor e può ingannare in entrambe le direzioni: trattala come indizio, mai come prova. I risultati richiedono giudizio umano e una seconda fonte indipendente.
+
 Versione: 0.2.1 · Ultimo aggiornamento: 2026-11-22
 
 🌐 https://atelier-verificare.chiuta.ro
