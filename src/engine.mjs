@@ -1176,3 +1176,15 @@ export const LIB = {finding: finding, result: result, worst: worst, skip: skip, 
   parseTiff: parseTiff, exifGps: exifGps, exifDate: exifDate, exifUserComment: exifUserComment, exifXp: exifXp, jpegSize: jpegSize, aiMentions: aiMentions, editorIn: editorIn, parseXmp: parseXmp,
   analyzePngText: analyzePngText, readC2pa: readC2pa, elaCompute: elaCompute, analyzeUrl: analyzeUrl, extractUrls: extractUrls, analyzeText: analyzeText, parseDoh: parseDoh, parseWayback: parseWayback,
   archiveSaveUrl: archiveSaveUrl, archiveViewUrl: archiveViewUrl, humanSpan: humanSpan, keyframeTimes: keyframeTimes, toUnicodeHost: toUnicodeHost, DNS_TYPES: DNS_TYPES};
+
+/** Compară un SHA-256 lipit de utilizator (cu sau fără «sha256:», majuscule, spații, linie de tip `sha256sum`) cu cel calculat.
+ *  Întoarce 'empty' (nimic introdus), 'invalid' (nu e SHA-256), 'pending' (suma fișierului nu e încă gata), 'match' sau 'mismatch'. */
+export function compareHash(expected, actual) {
+  const raw = String(expected == null ? '' : expected).trim();
+  if (!raw) return 'empty';
+  let tok = raw.split(/\s+/)[0].replace(/^sha-?256[:=]?/i, '');
+  if (!/^[0-9a-f]{64}$/i.test(tok)) tok = raw.replace(/^sha-?256[:=]?/i, '').replace(/[\s:]+/g, '');
+  if (!/^[0-9a-f]{64}$/i.test(tok)) return 'invalid';
+  if (!actual) return 'pending';
+  return tok.toLowerCase() === String(actual).toLowerCase() ? 'match' : 'mismatch';
+}

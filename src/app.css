@@ -8,6 +8,7 @@
 .at-f>span{font-weight:650}
 .at-inp{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;font:inherit;font-size:1rem;min-height:44px;padding:8px 10px;width:100%;max-width:72ch;box-sizing:border-box}
 .at-inp:hover{border-color:var(--ac)}
+.at-inp:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 textarea.at-inp{resize:vertical;min-height:84px}
 .at-filein{font:inherit;color:var(--tx);max-width:100%}
 .at-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
@@ -29,6 +30,9 @@ textarea.at-inp{resize:vertical;min-height:84px}
 .at-imeta h4{margin:0 0 2px;font-size:1.05rem;overflow-wrap:anywhere}
 .at-sub{margin:2px 0;color:var(--mut);font-size:.88rem;overflow-wrap:anywhere}
 .at-hash{margin:4px 0;font-size:.86rem;overflow-wrap:anywhere}
+.at-hcmp{margin:6px 0}
+.at-hexp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.at-hres{display:block;min-height:1.4em;font-size:.88rem;font-weight:650;overflow-wrap:anywhere}
 .at-hash code{font-size:.8rem;word-break:break-all}
 .at-links{margin:4px 0;font-size:.9rem}
 .at-iact{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -71,3 +75,4 @@ textarea.at-inp{resize:vertical;min-height:84px}
   #at-printroot code{font:10pt monospace;word-break:break-all}
   #at-printroot li{break-inside:avoid}
 }
+@media (forced-colors:active){.at-badge{border:1px solid ButtonText}.at-findings li{border-left-color:ButtonText}}

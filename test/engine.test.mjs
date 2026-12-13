@@ -132,3 +132,21 @@ test('JPEG: EXIF, XMP, IPTC și comentariul se extrag din segmentele corecte', (
   assert.equal(E.parseIptc(j.iptc).title, 'T');
   assert.equal(E.cleanText(j.comments[0]), 'Created with ComfyUI');
 });
+
+test('compareHash: forme acceptate, majuscule, prefix, linie sha256sum; stări empty/invalid/pending/match/mismatch', () => {
+  const h = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+  assert.equal(E.compareHash('', h), 'empty');
+  assert.equal(E.compareHash('   ', h), 'empty');
+  assert.equal(E.compareHash(undefined, h), 'empty');
+  assert.equal(E.compareHash('abc123', h), 'invalid');
+  assert.equal(E.compareHash(h.slice(0, 63) + 'g', h), 'invalid');
+  assert.equal(E.compareHash(h, ''), 'pending');
+  assert.equal(E.compareHash(h, h), 'match');
+  assert.equal(E.compareHash(h.toUpperCase(), h), 'match');
+  assert.equal(E.compareHash('  sha256:' + h + '\n', h), 'match');
+  assert.equal(E.compareHash('SHA-256=' + h, h), 'match');
+  assert.equal(E.compareHash(h + '  poza.jpg', h), 'match');
+  assert.equal(E.compareHash(h.replace(/(.{8})/g, '$1 ').trim(), h), 'match');
+  assert.equal(E.compareHash(h.replace(/(.{2})/g, '$1:').slice(0, -1), h), 'match');
+  assert.equal(E.compareHash('0' + h.slice(1), h), 'mismatch');
+});

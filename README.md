@@ -18,6 +18,7 @@ Alpha, usable: eleven checks (nine offline, two on request over the network) wor
 
 - Add images, videos, links, domains or pasted text (drag and drop, file picker, paste) and run the checks on each item; nothing is uploaded.
 - File structure: the real type from the content, mismatch with the extension, dimensions, data appended after the end of the file, JPEG quality estimate, truncation, and a SHA-256 so you can later show that the copy you analysed is the one you received.
+- Compare a file's SHA-256 with a published one: paste it under the file's hash (accepts `sha256:` prefix, capitals, `sha256sum` lines); the result is announced to screen readers.
 - EXIF inspector: camera, lens, software (and whether it names an image editor), dates and time zone, a modification later than the capture, GPS position, embedded thumbnail and size mismatches, serial numbers.
 - Other embedded metadata: XMP (tool, edit history, declared AI source), IPTC press fields, JPEG comments, and PNG text fields that match the output of AI image generators.
 - Content Credentials (C2PA): reads the manifests (who signed, with what, which actions, AI declarations) in JPEG, PNG, WebP, MP4, MOV, HEIC and AVIF; it reads them but does not validate signatures.

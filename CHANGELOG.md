@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Unreleased]
 
+### Added
+- Compare a file's SHA-256 with a published value (`compareHash`, 8 languages, tests); visible keyboard focus on fields and forced-colors borders on badges.
+
 ### Fixed
 - The published page did not start: after the licence wording in the main script changed, `index.html` was not rebuilt, so the SHA-256 hash in its Content-Security-Policy no longer matched the script and the browser blocked the whole application (`node scripts/build.mjs --check` was failing). The page was rebuilt from `src/`; checked in headless Chrome: no CSP violations, no console errors.
 

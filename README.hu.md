@@ -18,6 +18,7 @@ Alfa, használható: tizenegy ellenőrzés (kilenc offline, kettő kérésre a h
 
 - Képeket, videókat, hivatkozásokat, tartományokat vagy beillesztett szöveget adhatsz hozzá (húzással, fájlválasztóval, beillesztéssel), és minden tételen futtathatod az ellenőrzéseket; semmi sem kerül feltöltésre.
 - Fájlszerkezet: a valódi típus a tartalom alapján, eltérés a kiterjesztéstől, méretek, a fájl vége után hozzáfűzött adatok, becsült JPEG-minőség, csonkolás és egy SHA-256, amellyel később igazolhatod, hogy az elemzett példány az, amit kaptál.
+- Egy fájl SHA-256 értékének összevetése egy közzétettel: illeszd be a fájl hash-e alá (a `sha256:` előtag, a nagybetűk és a `sha256sum` sorok elfogadottak); az eredményt a képernyőolvasók felolvassák.
 - EXIF-vizsgáló: fényképezőgép, objektív, szoftver (és hogy képszerkesztőt nevez-e meg), dátumok és időzóna, a felvételnél későbbi módosítás, GPS-pozíció, beágyazott előnézet és méreteltérések, sorozatszámok.
 - Egyéb beágyazott metaadatok: XMP (eszköz, szerkesztési előzmények, bevallott MI-forrás), IPTC sajtómezők, JPEG-megjegyzések és olyan PNG-szövegmezők, amelyek MI-képgenerátorok kimenetével egyeznek.
 - Content Credentials (C2PA): beolvassa a manifesztumokat (ki írta alá, mivel, milyen műveletek, MI-nyilatkozatok) JPEG, PNG, WebP, MP4, MOV, HEIC és AVIF fájlokból; beolvassa, de az aláírásokat nem érvényesíti.

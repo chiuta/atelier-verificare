@@ -317,6 +317,10 @@ function checkHtml(it, id) {
   }
   return h + '</div>';
 }
+function hashCmpText(it) {
+  var r = compareHash(it.expect, it.hash), L = at.L;
+  return r === 'match' ? L.t('hash_ok') : r === 'mismatch' ? L.t('hash_bad') : r === 'invalid' ? L.t('hash_inv') : r === 'pending' ? L.t('hash_pend') : '';
+}
 function itemHtml(it) {
   var L = at.L, w = itemWorst(it), sub = [kindLabel(it)];
   var ids = checkIds().filter(function (id) { return it.kinds && appliesTo(DATA[id], it); });
@@ -330,6 +334,7 @@ function itemHtml(it) {
   h += '<div class="at-imeta"><h4 id="at-n-' + it.id + '">' + esc(it.name) + '</h4><p class="at-sub">' + esc(sub.join(' · ')) + '</p>';
   if (it.kind === 'file') {
     h += '<p class="at-hash">SHA-256: ' + (it.hash ? '<code>' + it.hash + '</code> <button type="button" class="btn at-small" data-act="copy" data-text="' + it.hash + '">' + esc(L.t('copy')) + '</button>' : esc(L.t(it.size > AT_MAX ? 'hash_big' : 'hash_wait'))) + '</p>';
+    if (it.hash || it.size <= AT_MAX) h += '<p class="at-hcmp"><label class="at-f"><span>' + esc(L.t('hash_cmp')) + '</span><input type="text" class="at-inp at-hexp" data-item="' + it.id + '" data-fk="hx:' + it.id + '" value="' + esc(it.expect || '') + '" maxlength="200" autocomplete="off" spellcheck="false"></label><span class="at-hres" data-hres="' + it.id + '" role="status">' + esc(hashCmpText(it)) + '</span></p>';
   } else if (it.kind === 'url') {
     var a = analyzeUrl(it.text);
     if (a.ok) h += '<p class="at-links"><a href="' + esc(archiveSaveUrl(a.normalized)) + '" target="_blank" rel="noopener noreferrer">' + esc(L.t('arch_save')) + '</a> · <a href="' + esc(archiveViewUrl(a.normalized)) + '" target="_blank" rel="noopener noreferrer">' + esc(L.t('arch_view')) + '</a></p>';
@@ -546,7 +551,8 @@ function onClick(ev) {
 }
 function onInput(ev) {
   var t = ev.target;
-  if (t.id === 'at-title') { at.title = t.value.slice(0, 120); saveCase(); }
+  if (t.className && /\bat-hexp\b/.test(t.className)) { var hi = byId(+t.getAttribute('data-item')); if (hi) { hi.expect = t.value.slice(0, 200); var hr = at.el.querySelector('[data-hres="' + hi.id + '"]'); if (hr) hr.textContent = hashCmpText(hi); } }
+  else if (t.id === 'at-title') { at.title = t.value.slice(0, 120); saveCase(); }
   else if (t.id === 'at-notes') { at.notes = t.value.slice(0, 4000); saveCase(); }
 }
 function onChange(ev) {

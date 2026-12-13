@@ -18,6 +18,7 @@ Alfa, utilizável: onze verificações (nove offline, duas a pedido pela rede) f
 
 - Acrescente imagens, vídeos, ligações, domínios ou texto colado (arrastar e largar, seletor de ficheiros, colar) e execute as verificações em cada elemento; nada é enviado.
 - Estrutura do ficheiro: o tipo real pelo conteúdo, a discordância com a extensão, as dimensões, os dados acrescentados após o fim do ficheiro, a qualidade JPEG estimada, a truncagem e um SHA-256 para poder demonstrar mais tarde que a cópia analisada é a que recebeu.
+- Compare o SHA-256 de um ficheiro com um publicado: cole-o por baixo do hash do ficheiro (aceita o prefixo `sha256:`, maiúsculas e linhas `sha256sum`); o resultado é anunciado aos leitores de ecrã.
 - Inspetor EXIF: câmara, objetiva, software (e se nomeia um editor de imagens), datas e fuso horário, uma modificação posterior à captura, posição GPS, miniatura incorporada e incoerências de tamanho, números de série.
 - Outros metadados incorporados: XMP (ferramenta, histórico de edições, fonte de IA declarada), campos de imprensa IPTC, comentários JPEG e campos de texto PNG que correspondem ao resultado de geradores de imagens com IA.
 - Content Credentials (C2PA): lê os manifestos (quem assinou, com quê, que ações, declarações sobre IA) em JPEG, PNG, WebP, MP4, MOV, HEIC e AVIF; lê-os, mas não valida as assinaturas.

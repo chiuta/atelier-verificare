@@ -18,6 +18,7 @@ Alfa, utilizabil: unsprezece verificări (nouă offline, două la cerere prin re
 
 - Adaugi imagini, videoclipuri, linkuri, domenii sau text lipit (tragere și plasare, selector de fișiere, lipire) și rulezi verificările pe fiecare element; nu se încarcă nimic.
 - Structura fișierului: tipul real din conținut, nepotrivirea cu extensia, dimensiuni, date adăugate după sfârșitul fișierului, calitatea JPEG estimată, trunchierea și un SHA-256 cu care poți dovedi mai târziu că exemplarul analizat este cel primit.
+- Compară SHA-256 al unui fișier cu unul publicat: lipește-l sub suma fișierului (acceptă prefixul `sha256:`, majuscule, linii `sha256sum`); rezultatul este anunțat cititoarelor de ecran.
 - Inspector EXIF: aparatul, obiectivul, programul (și dacă numește un editor de imagini), datele și fusul orar, o modificare ulterioară capturii, poziția GPS, miniatura încorporată și nepotrivirile de dimensiuni, numerele de serie.
 - Alte metadate încorporate: XMP (instrument, istoricul modificărilor, sursa IA declarată), câmpuri de presă IPTC, comentarii JPEG și câmpuri text PNG care corespund ieșirii generatoarelor de imagini IA.
 - Content Credentials (C2PA): citește manifestele (cine a semnat, cu ce, ce acțiuni, declarații despre IA) din JPEG, PNG, WebP, MP4, MOV, HEIC și AVIF; le citește, dar nu validează semnăturile.

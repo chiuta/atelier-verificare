@@ -18,6 +18,7 @@ Alpha, utilisable : onze vérifications (neuf hors ligne, deux à la demande via
 
 - Ajoutez des images, des vidéos, des liens, des domaines ou du texte collé (glisser-déposer, sélecteur de fichiers, collage) et lancez les vérifications sur chaque élément ; rien n’est envoyé.
 - Structure du fichier : le type réel d’après le contenu, l’écart avec l’extension, les dimensions, les données ajoutées après la fin du fichier, la qualité JPEG estimée, la troncature, et un SHA-256 pour montrer plus tard que l’exemplaire analysé est celui que vous avez reçu.
+- Comparer le SHA-256 d'un fichier à un SHA-256 publié : collez-le sous l'empreinte du fichier (préfixe `sha256:`, majuscules et lignes `sha256sum` acceptés) ; le résultat est annoncé aux lecteurs d'écran.
 - Inspecteur EXIF : appareil, objectif, logiciel (et s’il nomme un éditeur d’images), dates et fuseau horaire, une modification postérieure à la prise de vue, position GPS, vignette intégrée et écarts de dimensions, numéros de série.
 - Autres métadonnées intégrées : XMP (outil, historique des modifications, source IA déclarée), champs de presse IPTC, commentaires JPEG et champs de texte PNG correspondant à la sortie de générateurs d’images IA.
 - Content Credentials (C2PA) : lit les manifestes (qui a signé, avec quoi, quelles actions, déclarations sur l’IA) dans les JPEG, PNG, WebP, MP4, MOV, HEIC et AVIF ; il les lit mais ne valide pas les signatures.

@@ -18,6 +18,7 @@ Alpha, nutzbar: elf Prüfungen (neun offline, zwei auf Anfrage über das Netz) l
 
 - Füge Bilder, Videos, Links, Domains oder eingefügten Text hinzu (Ziehen und Ablegen, Dateiauswahl, Einfügen) und führe die Prüfungen für jedes Element aus; es wird nichts hochgeladen.
 - Dateistruktur: der tatsächliche Typ aus dem Inhalt, Abweichung von der Endung, Abmessungen, nach dem Dateiende angehängte Daten, geschätzte JPEG-Qualität, Abschneiden und ein SHA-256, mit dem du später zeigen kannst, dass die analysierte Kopie die erhaltene ist.
+- SHA-256 einer Datei mit einem veröffentlichten vergleichen: unter den Datei-Hash einfügen (Präfix `sha256:`, Großbuchstaben und `sha256sum`-Zeilen werden akzeptiert); das Ergebnis wird Screenreadern angesagt.
 - EXIF-Inspektor: Kamera, Objektiv, Software (und ob sie einen Bildeditor nennt), Daten und Zeitzone, eine Änderung nach der Aufnahme, GPS-Position, eingebettetes Vorschaubild und Größenabweichungen, Seriennummern.
 - Weitere eingebettete Metadaten: XMP (Werkzeug, Bearbeitungsverlauf, angegebene KI-Quelle), IPTC-Pressefelder, JPEG-Kommentare und PNG-Textfelder, die der Ausgabe von KI-Bildgeneratoren entsprechen.
 - Content Credentials (C2PA): liest die Manifeste (wer signiert hat, womit, welche Aktionen, KI-Angaben) in JPEG, PNG, WebP, MP4, MOV, HEIC und AVIF; sie werden gelesen, Signaturen aber nicht validiert.
