@@ -35,8 +35,8 @@
   "storageKeys": [
     "atelier-verificare.case"
   ],
-  "sizeBytes": 657287,
-  "sha256": "fb97560930f48e767531c954c6e5c5f20225fe8be53a3dee60caea03101b75b6",
+  "sizeBytes": 686690,
+  "sha256": "2261a9bd05f8d0c2cf29b11ef3b88a2c5aa2844029bba2731ec770f35218c62d",
   "csp": {
     "present": true,
     "directives": {
@@ -77,18 +77,31 @@
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
       "view",
       "a11y",
-      "share"
+      "share",
+      "quality"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 44,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 91
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
