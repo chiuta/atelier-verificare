@@ -12,7 +12,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 ### Security
 - CI: the workflow now declares `permissions: contents: read`, checks out without persisted credentials and pins every action to a full commit SHA.
 
-## [0.2.1] - 2026-11-20
+## [0.2.1] - 2026-11-22
 
 ### Changed
 - fff-kit 1.8.1: when the browser blocks or lacks storage (`localStorage`/`sessionStorage` throw or are missing), the page now starts with temporary in-memory storage instead of stopping; data is not kept after the page is closed.
