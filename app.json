@@ -35,13 +35,13 @@
   "storageKeys": [
     "atelier-verificare.case"
   ],
-  "sizeBytes": 690743,
-  "sha256": "8863fb0d7497c9e52892a38cc1305ba2c8e0090ef72f0670b4669b87c8fa267b",
+  "sizeBytes": 690736,
+  "sha256": "b682519e4c985b922190263ed30e1a50a014ca307a0159ee0b53aec0fc65b0f3",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×8",
       "style-src": "sha256×3",
       "img-src": "'self' data: blob:",
       "base-uri": "'none'",
