@@ -12,6 +12,12 @@ Formátum: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](
 - Automatikus frissítés v2: az „Új verzió érhető el” sáv a felület 8 nyelvén jelenik meg, az új verziót az oldal megnyitásakor és a fülre való visszatéréskor keresi, és az oldal bármely újbóli közzétételét észleli (nemcsak a magasabb verziószámot); az oldal csak a „Frissítés” után töltődik újra.
 - fff-kit 1.8.3 (a hubból származó, újra beillesztett forrás): quality modul — a „Minőség és biztonság” párbeszédablak a `#/calitate` címen is megnyílik, az alkalmazás útválasztójának zavarása nélkül.
 
+### Javítva
+- A közzétett oldal nem indult el: a licenc szövegének a fő szkriptben való módosítása után az `index.html` nem készült újra, ezért a Content-Security-Policy SHA-256 lenyomata már nem egyezett a szkripttel, és a böngésző az egész alkalmazást blokkolta (a `node scripts/build.mjs --check` hibát jelzett). Az oldal a `src/` mappából újraépült; fej nélküli Chrome-ban ellenőrizve: nincs CSP-sértés, nincs konzolhiba.
+
+### Biztonság
+- CI: a munkafolyamat mostantól `permissions: contents: read` jogosultságot deklarál, hitelesítő adatok megőrzése nélkül végzi a checkoutot, és minden akciót teljes commit SHA-hoz rögzít.
+
 ## [0.2.1] - 2026-11-22
 
 ### Módosítva

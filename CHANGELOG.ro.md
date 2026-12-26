@@ -12,6 +12,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 - Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
 - fff-kit 1.8.3 (sursa din hub, reinjectată): modulul quality — dialogul „Calitate și securitate” se deschide și la `#/calitate`, fără să încurce routerul aplicației.
 
+### Remediat
+- Pagina publicată nu pornea: după ce s-a schimbat formularea licenței în scriptul principal, `index.html` nu fusese reconstruit, așa că hash-ul SHA-256 din Content-Security-Policy nu mai corespundea scriptului, iar browserul bloca toată aplicația (`node scripts/build.mjs --check` eșua). Pagina a fost reconstruită din `src/`; verificată în Chrome headless: fără încălcări CSP, fără erori în consolă.
+
+### Securitate
+- CI: fluxul declară acum `permissions: contents: read`, face checkout fără credențiale păstrate și fixează fiecare acțiune la un SHA de commit complet.
+
 ## [0.2.1] - 2026-11-22
 
 ### Modificat

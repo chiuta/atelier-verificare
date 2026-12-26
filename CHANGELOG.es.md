@@ -12,6 +12,12 @@ Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](ht
 - Actualización automática v2: la barra «Hay una versión nueva disponible» aparece en los 8 idiomas de la interfaz, la versión nueva se busca al abrir la página y al volver a su pestaña, y se detecta cualquier republicación de la página (no solo un número de versión mayor); la página se recarga solo después de «Actualizar».
 - fff-kit 1.8.3 (fuente del hub, reinyectada): módulo quality — el diálogo «Calidad y seguridad» se abre también en `#/calitate`, sin estorbar al enrutador de la aplicación.
 
+### Corregido
+- La página publicada no arrancaba: tras cambiar la redacción de la licencia en el script principal no se reconstruyó `index.html`, de modo que el hash SHA-256 de su Content-Security-Policy ya no coincidía con el script y el navegador bloqueaba toda la aplicación (`node scripts/build.mjs --check` fallaba). La página se reconstruyó desde `src/`; comprobada en Chrome sin interfaz: sin infracciones de CSP ni errores en la consola.
+
+### Seguridad
+- CI: el flujo declara ahora `permissions: contents: read`, hace checkout sin conservar credenciales y fija cada acción a un SHA de commit completo.
+
 ## [0.2.1] - 2026-11-22
 
 ### Cambiado

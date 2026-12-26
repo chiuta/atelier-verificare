@@ -12,6 +12,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 - Automatische Aktualisierung v2: Die Leiste „Eine neue Version ist verfügbar“ erscheint in den 8 Sprachen der Oberfläche, nach der neuen Version wird beim Öffnen und bei der Rückkehr zum Tab gesucht, und jede erneute Veröffentlichung der Seite (nicht nur eine höhere Versionsnummer) wird erkannt; die Seite lädt erst nach „Aktualisieren“ neu.
 - fff-kit 1.8.3 (Quelle aus dem Hub, neu eingefügt): Modul quality — der Dialog „Qualität und Sicherheit“ öffnet sich auch unter `#/calitate`, ohne den Router der Anwendung zu stören.
 
+### Behoben
+- Die veröffentlichte Seite startete nicht: Nach der geänderten Lizenzformulierung im Hauptskript war `index.html` nicht neu gebaut worden, sodass der SHA-256-Hash in der Content-Security-Policy nicht mehr zum Skript passte und der Browser die gesamte Anwendung blockierte (`node scripts/build.mjs --check` schlug fehl). Die Seite wurde aus `src/` neu gebaut; geprüft in Headless-Chrome: keine CSP-Verstöße, keine Konsolenfehler.
+
+### Sicherheit
+- CI: Der Workflow deklariert jetzt `permissions: contents: read`, checkt ohne gespeicherte Anmeldedaten aus und fixiert jede Action auf eine vollständige Commit-SHA.
+
 ## [0.2.1] - 2026-11-22
 
 ### Geändert
