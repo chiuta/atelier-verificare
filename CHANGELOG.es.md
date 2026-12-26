@@ -6,6 +6,12 @@ Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](ht
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-26
+
+### Cambiado
+- Actualización automática v2: la barra «Hay una versión nueva disponible» aparece en los 8 idiomas de la interfaz, la versión nueva se busca al abrir la página y al volver a su pestaña, y se detecta cualquier republicación de la página (no solo un número de versión mayor); la página se recarga solo después de «Actualizar».
+- fff-kit 1.8.3 (fuente del hub, reinyectada): módulo quality — el diálogo «Calidad y seguridad» se abre también en `#/calitate`, sin estorbar al enrutador de la aplicación.
+
 ## [0.2.1] - 2026-11-22
 
 ### Cambiado

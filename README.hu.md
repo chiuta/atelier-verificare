@@ -5,7 +5,7 @@
 <!-- p0-notice -->
 > **Korlátok:** Alfa. A C2PA-adatokat csak beolvassa, nem érvényesíti (nincs aláírás- vagy megbízhatósági lista-ellenőrzés): ehhez használjon külön érvényesítőt. A hibaszint-elemzés (ELA) megbízhatatlan a platformok vagy szerkesztők által újratömörített képeken, és mindkét irányban megtéveszthet: támpontnak tekintse, sosem bizonyítéknak. A megállapításokhoz emberi ítélőképesség és egy második, független forrás kell.
 
-Verzió: 0.2.1 · Utolsó frissítés: 2026-11-22
+Verzió: 0.3.0 · Utolsó frissítés: 2026-12-26
 
 🌐 https://atelier-verificare.chiuta.ro
 
