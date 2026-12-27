@@ -1,7 +1,7 @@
 {
   "slug": "atelier-verificare",
-  "version": "0.3.0",
-  "updated": "2026-12-26",
+  "version": "0.3.1",
+  "updated": "2026-12-27",
   "plugins": "checks",
   "data": "data/checks",
   "connect": [

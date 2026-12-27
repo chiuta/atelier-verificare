@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "atelier-verificare",
   "name": "Atelier de verificare — A local-first verification toolkit for journalists: image provenance, metadata, links and domains",
-  "version": "0.3.0",
-  "updated": "2026-12-26",
+  "version": "0.3.1",
+  "updated": "2026-12-27",
   "description": "A local-first verification toolkit for journalists: image provenance, metadata, links and domains",
   "egress": [
     {
@@ -35,8 +35,8 @@
   "storageKeys": [
     "atelier-verificare.case"
   ],
-  "sizeBytes": 692736,
-  "sha256": "dd1d9773e7982baa36d7c8fd25bd2c1f0235c427b10ee503877ef05d26804610",
+  "sizeBytes": 695212,
+  "sha256": "0fcfc0bb0da0db5e5b0cc56b14be1db9d75bf24f3e6c408cf051e9e440295c73",
   "csp": {
     "present": true,
     "directives": {
@@ -82,7 +82,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.3",
+    "version": "1.8.5",
     "modules": [
       "core",
       "store",
