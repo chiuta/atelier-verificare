@@ -5,7 +5,7 @@
 <!-- p0-notice -->
 > **Limiti:** Alpha. I dati C2PA sono solo letti, non validati (nessuna verifica di firma o elenco di fiducia): per questo usa un validatore dedicato. L'analisi del livello di errore (ELA) non è affidabile su immagini ricompresse da piattaforme o editor e può ingannare in entrambe le direzioni: trattala come indizio, mai come prova. I risultati richiedono giudizio umano e una seconda fonte indipendente.
 
-Versione: 0.3.0 · Ultimo aggiornamento: 2026-12-26
+Versione: 0.3.1 · Ultimo aggiornamento: 2026-12-27
 
 🌐 https://atelier-verificare.chiuta.ro
 

@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Unveröffentlicht]
 
+## [0.3.1] - 2026-12-27
+
+- fff-kit 1.8.5: Die Zoomleiste verdeckt keine Bedienelemente mehr; Importabbruch und Synchronisation verlieren keine Daten mehr.
+
 ## [0.3.0] - 2026-12-26
 
 ### Geändert

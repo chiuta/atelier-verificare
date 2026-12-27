@@ -6,6 +6,10 @@ Formato: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](ht
 
 ## [Sin publicar]
 
+## [0.3.1] - 2026-12-27
+
+- fff-kit 1.8.5: la barra de zoom ya no tapa controles; cancelar una importación y sincronizar ya no pierden datos.
+
 ## [0.3.0] - 2026-12-26
 
 ### Cambiado

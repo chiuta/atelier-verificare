@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · [SemVer](htt
 
 ## [Non publié]
 
+## [0.3.1] - 2026-12-27
+
+- fff-kit 1.8.5 : la barre de zoom ne recouvre plus de commandes ; l’annulation d’un import et la synchronisation ne perdent plus de données.
+
 ## [0.3.0] - 2026-12-26
 
 ### Modifié
